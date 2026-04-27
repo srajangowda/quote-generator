@@ -1,0 +1,234 @@
+{
+  "name": "Content Machine",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -208,
+        96
+      ],
+      "id": "0be53667-955d-4594-974d-5f94cc6a80e1",
+      "name": "Telegram Trigger",
+      "webhookId": "f751c005-c2ee-4a7a-b86d-1c3ca1ca1894",
+      "credentials": {
+        "telegramApi": {
+          "id": "Ijd2kTE5VLdRuF2r",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=generate one short, punchy, harsh-truth quote in the style of Alex Hormozi. \nDo NOT imitate him or repeat existing quotes—create an original line.\n\nRules:\n- Output ONLY the quote text, nothing else.\n- 10-20 words max.\n- Tone: direct, blunt, no fluff, no motivation—just truth.\n- Style themes: business, discipline, money, execution, effort.\n- No metaphors, no stories, no positivity.\n- Should feel uncomfortable but accurate.\n- Must trigger self-awareness and high shareability.\n- No clichés (“believe in yourself”, “follow your dreams”, etc.)\n- No soft, inspirational language.\n\nExamples of the style (DO NOT repeat or copy):\n- “Most people quit right before it starts working.”\n- “Consistency is more important than intelligence.”\n- “Your excuses are costing you money.”\n- “Hard work works. That’s the whole secret.”\n- “You’re not tired. You’re undisciplined.”"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        0,
+        96
+      ],
+      "id": "ea7858b6-a786-4f9f-a841-4d631a0d2528",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"quote\": \"quote here\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        272,
+        288
+      ],
+      "id": "0867f59f-40a5-414c-bd6d-6827bf959b55",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "file": "={{ $json.url }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        96
+      ],
+      "id": "20875ccb-610d-4024-9c45-42da56c0c369",
+      "name": "Send a document",
+      "webhookId": "5dd30078-e63a-4027-9fe0-55191c48c9e3",
+      "credentials": {
+        "telegramApi": {
+          "id": "Ijd2kTE5VLdRuF2r",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        304
+      ],
+      "id": "38d2c838-2b26-477d-9788-b9fc68209c50",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "C1M6dp8Nmo4oLHji",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "template": {
+          "__rl": true,
+          "value": "78541784-0b4f-4b2f-b6ac-e28d35a0cf63",
+          "mode": "list",
+          "cachedResultName": "Square Tweet w Background Image Template"
+        },
+        "format": "png",
+        "layers": {
+          "layer": [
+            {
+              "layerName": "text-4",
+              "text": "={{ $json.output.quote }}"
+            }
+          ]
+        },
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-templated.templated",
+      "typeVersion": 1,
+      "position": [
+        400,
+        96
+      ],
+      "id": "f9665784-805b-47e0-a072-fc5dba3b3bf1",
+      "name": "Templated",
+      "credentials": {
+        "templatedApi": {
+          "id": "UrH1hnsUdG0qZH9l",
+          "name": "Templated account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "🚀 Telegram AI Automation Workflow\n\nAutomate your Telegram with an AI-powered system that reads messages, generates intelligent responses, and delivers structured documents instantly.\n\n✔ Key Benefits\n\nSaves time with fully automated replies\n\nGenerates ready-to-use content & documents\n\nIdeal for support, content delivery, and AI assistants\n\n⚙ Quick Setup\n\nConnect your Telegram bot, add your AI API, and start automating in minutes.\n\nA simple, scalable solution to run your AI operations 24/7.\n\n--Created By Srajan G ",
+        "height": 400,
+        "width": 768
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1040,
+        80
+      ],
+      "typeVersion": 1,
+      "id": "92fb606b-6b04-4b4e-8375-0cc99fd3e312",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "🔑 How to Create API Key on Templated.io\n\nGo to the official website: Templated.io\n\nSign up / Log in to your account\n\nNavigate to the Dashboard\n\nGo to API Keys section\n\nClick on Generate New API Key\n\nCopy and save the key securely\n\n📌 Additional Setup\n\nCreate or choose a template design\n\nCopy the Template ID\n\nUse both API Key + Template ID in your workflow",
+        "height": 432,
+        "width": 544
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        432,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "1c7db078-0609-4338-b49c-fae582268f7f",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Templated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Templated": {
+      "main": [
+        [
+          {
+            "node": "Send a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5ddd0ae4-7163-4b22-9601-68d4db4045ca",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4f7f239a047d87baa6990f88413817562fe46748666eddcbbbe4b2ba5063e5ff"
+  },
+  "id": "JKt4LK78hMm0vGFZ",
+  "tags": []
+}
